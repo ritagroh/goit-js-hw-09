@@ -4,7 +4,7 @@ const form = document.querySelector('.feedback-form');
 const emailInput = form.querySelector('input[name="email"]');
 const messageInput = form.querySelector('textarea[name="message"]');
 
-const formState = {
+const formData = {
   email: '',
   message: '',
 };
@@ -12,29 +12,29 @@ const formState = {
 form.addEventListener('input', event => {
   const { name, value } = event.target;
   const trimmedValue = value.trim();
-  formState[name] = trimmedValue;
-  const formStateString = JSON.stringify(formState);
-  localStorage.setItem('feedback-form-state', formStateString);
+  formData[name] = trimmedValue;
+  const formDataString = JSON.stringify(formData);
+  localStorage.setItem('feedback-form-state', formDataString);
 });
 
 form.addEventListener('submit', event => {
   event.preventDefault();
-  if (!formState.email || !formState.message) {
+  if (!formData.email || !formData.message) {
     alert('Fill please all fields');
     return;
   }
-  console.log(formState);
+  console.log(formData);
   localStorage.removeItem('feedback-form-state');
   form.reset();
-  formState.email = '';
-  formState.message = '';
+  formData.email = '';
+  formData.message = '';
 });
 
 const savedData = localStorage.getItem('feedback-form-state');
 if (savedData) {
-  const parsedFormState = JSON.parse(savedData);
-  formState.email = parsedFormState.email || '';
-  formState.message = parsedFormState.message || '';
-  emailInput.value = formState.email;
-  messageInput.value = formState.message;
+  const parsedFormData = JSON.parse(savedData);
+  formData.email = parsedFormData.email || '';
+  formData.message = parsedFormData.message || '';
+  emailInput.value = formData.email;
+  messageInput.value = formData.message;
 }
